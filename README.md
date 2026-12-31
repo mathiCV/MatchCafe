@@ -1,5 +1,4 @@
 # MatchCafe
-# Match de Café
 
 Aplicación web full-stack para gestionar cafeterías de especialidad, publicar eventos culturales y permitir que consumidores descubran locales, se inscriban a eventos y publiquen reseñas. Proyecto académico desarrollado en la Universidad Peruana de Ciencias Aplicadas (UPC).
 
