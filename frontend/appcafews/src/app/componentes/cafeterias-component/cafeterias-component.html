@@ -1,0 +1,85 @@
+<div class="cafeterias-container">
+  <aside class="sidebar">
+    <div class="user-profile">
+      <img src="assets/img/foto-perfil.png" alt="Usuario" class="profile-img" />
+      <h3>{{ consumidor ? (consumidor.name + ' ' + consumidor.apellido) : 'Consumidor' }}</h3>
+      <p class="user-email" *ngIf="consumidor">{{ consumidor.email }}</p>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button mat-flat-button *ngIf="!soloFavoritas" (click)="soloFavoritas = false">
+        <mat-icon>local_cafe</mat-icon> Todas ({{ cafeterias.length }})
+      </button>
+      <button mat-stroked-button *ngIf="soloFavoritas" (click)="soloFavoritas = false">
+        <mat-icon>local_cafe</mat-icon> Todas ({{ cafeterias.length }})
+      </button>
+
+      <button mat-flat-button *ngIf="soloFavoritas" (click)="soloFavoritas = true">
+        <mat-icon>star</mat-icon> Mis favoritas ({{ favoritasIds.size }})
+      </button>
+      <button mat-stroked-button *ngIf="!soloFavoritas" (click)="soloFavoritas = true">
+        <mat-icon>star_border</mat-icon> Mis favoritas ({{ favoritasIds.size }})
+      </button>
+    </nav>
+
+    <button mat-stroked-button (click)="cerrarSesion()">
+      <mat-icon>logout</mat-icon> Cerrar sesión
+    </button>
+  </aside>
+
+  <main class="main-content">
+    <div class="header-actions">
+      <h2>{{ soloFavoritas ? 'Mis Cafeterías Favoritas' : 'Cafeterías Disponibles' }}</h2>
+
+      <div class="right-actions">
+        <mat-form-field appearance="outline" subscriptSizing="dynamic" class="search-field">
+          <mat-icon matPrefix>search</mat-icon>
+          <mat-label>Buscar cafetería, distrito u horario</mat-label>
+          <input matInput [(ngModel)]="busqueda" />
+        </mat-form-field>
+      </div>
+    </div>
+
+    <div class="spinner-box" *ngIf="cargando">
+      <mat-spinner diameter="40"></mat-spinner>
+    </div>
+
+    <p *ngIf="!cargando && cafeteriasFiltradas.length === 0" class="empty-msg">
+      No se encontraron cafeterías con ese criterio.
+    </p>
+
+    <div class="cafeteria-grid" *ngIf="!cargando && cafeteriasFiltradas.length > 0">
+      <mat-card
+        class="cafeteria-card"
+        *ngFor="let cafe of cafeteriasFiltradas"
+        (click)="verDetalle(cafe.id)"
+      >
+        <div class="card-img-wrapper">
+          <img mat-card-image [src]="obtenerImagen(cafe.id)" [alt]="cafe.nombre" />
+          <button
+            mat-icon-button
+            type="button"
+            class="fav-badge"
+            (click)="alternarFavorita(cafe, $event)"
+            [attr.aria-label]="esFavorita(cafe.id) ? 'Quitar de favoritas' : 'Marcar como favorita'"
+          >
+            <mat-icon>{{ esFavorita(cafe.id) ? 'star' : 'star_border' }}</mat-icon>
+          </button>
+        </div>
+
+        <mat-card-header>
+          <mat-card-title>{{ cafe.nombre }}</mat-card-title>
+          <mat-card-subtitle>{{ cafe.direccion }}</mat-card-subtitle>
+        </mat-card-header>
+
+        <mat-card-content>
+          <p class="meta-line"><mat-icon>schedule</mat-icon> {{ cafe.horarioAtencion }} · Aforo: {{ cafe.aforo }}</p>
+        </mat-card-content>
+
+        <mat-card-actions>
+          <button mat-button color="primary">Ver eventos y reseñas →</button>
+        </mat-card-actions>
+      </mat-card>
+    </div>
+  </main>
+</div>

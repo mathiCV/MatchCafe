@@ -1,0 +1,64 @@
+<div class="split-container">
+  <div class="form-section">
+    <a mat-button routerLink="/propietariointerfaz" class="back-btn">
+      <mat-icon>arrow_back</mat-icon> Volver a mi panel
+    </a>
+
+    <mat-card class="form-card">
+      <mat-card-header>
+        <mat-card-title>Registrar nueva cafetería</mat-card-title>
+        <mat-card-subtitle>Completa los datos de tu local para publicarlo en el catálogo.</mat-card-subtitle>
+      </mat-card-header>
+
+      <mat-card-content>
+        <form [formGroup]="cafeteriaForm" (ngSubmit)="onSubmit()" class="mat-form">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Nombre de la cafetería</mat-label>
+            <input matInput placeholder="Ej. Café Origen" formControlName="nombre" />
+            <mat-error>El nombre es obligatorio</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Descripción</mat-label>
+            <textarea matInput rows="3" placeholder="Especialidad, ambiente, propuesta..." formControlName="descripcion"></textarea>
+            <mat-error>La descripción es obligatoria</mat-error>
+          </mat-form-field>
+
+          <div class="two-columms">
+            <mat-form-field appearance="outline">
+              <mat-label>Dirección</mat-label>
+              <input matInput placeholder="Av. Primavera 123, Surco" formControlName="direccion" />
+              <mat-error>Ingresa la dirección</mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Teléfono</mat-label>
+              <input matInput type="tel" placeholder="987654321" formControlName="telefono" />
+              <mat-error>Ingresa un teléfono</mat-error>
+            </mat-form-field>
+          </div>
+
+          <div class="two-columms">
+            <mat-form-field appearance="outline">
+              <mat-label>Horario de atención</mat-label>
+              <input matInput placeholder="Lun-Sáb 8:00-21:00" formControlName="horarioAtencion" />
+              <mat-error>Ingresa el horario</mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Aforo máximo</mat-label>
+              <input matInput type="number" min="1" formControlName="aforo" />
+              <mat-error>Aforo mínimo: 1</mat-error>
+            </mat-form-field>
+          </div>
+
+          <button mat-flat-button type="submit">
+            <mat-icon>save</mat-icon> Guardar cafetería
+          </button>
+        </form>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <div class="image-section"></div>
+</div>

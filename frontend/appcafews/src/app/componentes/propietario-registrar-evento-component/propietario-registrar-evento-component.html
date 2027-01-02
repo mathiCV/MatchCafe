@@ -1,0 +1,72 @@
+<div class="event-page">
+  <mat-card class="form-card">
+    <div class="top-row">
+      <a mat-button routerLink="/propietariointerfaz">
+        <mat-icon>arrow_back</mat-icon> Volver al panel
+      </a>
+    </div>
+
+    <mat-card-header>
+      <mat-card-title>Registrar nuevo evento</mat-card-title>
+      <mat-card-subtitle>Publica una cata, taller o encuentro en una de tus cafeterías.</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <p class="error-banner" *ngIf="errorMsg">{{ errorMsg }}</p>
+
+      <p class="error-banner" *ngIf="cafeterias.length === 0">
+        Primero debes <a routerLink="/propietarioregistrarcafeteria">registrar una cafetería</a> antes de crear un evento.
+      </p>
+
+      <form [formGroup]="eventoForm" (ngSubmit)="onSubmit()" *ngIf="cafeterias.length > 0" class="mat-form">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Cafetería organizadora</mat-label>
+          <mat-select formControlName="cafeteriaId">
+            <mat-option *ngFor="let c of cafeterias" [value]="c.id">{{ c.nombre }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Título del evento</mat-label>
+          <input matInput placeholder="Ej. Cata de cafés de Villa Rica" formControlName="titulo" />
+          <mat-error>El título es obligatorio</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Descripción</mat-label>
+          <textarea matInput rows="3" placeholder="¿En qué consiste el evento?" formControlName="descripcion"></textarea>
+          <mat-error>La descripción es obligatoria</mat-error>
+        </mat-form-field>
+
+        <div class="two-colums">
+          <mat-form-field appearance="outline">
+            <mat-label>Fecha de inicio</mat-label>
+            <input matInput type="date" formControlName="fechaInicio" />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Fecha de fin</mat-label>
+            <input matInput type="date" formControlName="fechaFin" />
+          </mat-form-field>
+        </div>
+        <div class="two-colums">
+          <mat-form-field appearance="outline">
+            <mat-label>Estado</mat-label>
+            <mat-select formControlName="estado">
+              <mat-option value="ACTIVO">ACTIVO</mat-option>
+              <mat-option value="FINALIZADO">FINALIZADO</mat-option>
+            </mat-select>
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Cupos disponibles</mat-label>
+            <input matInput type="number" min="1" formControlName="cantidadParticipantes" />
+          </mat-form-field>
+        </div>
+
+        <button mat-flat-button type="submit">
+          <mat-icon>event_available</mat-icon> Publicar evento
+        </button>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

@@ -1,0 +1,164 @@
+.owner-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 300px;
+  background-color: #f1e3d3;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #e2cdb5;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: #6f3b18;
+  color: #fff;
+  padding: 20px;
+}
+
+.profile img {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #f1e3d3;
+}
+
+.profile h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.rol {
+  font-size: 0.8rem;
+  opacity: 0.9;
+}
+
+.nav-section {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.mini-event {
+  padding: 6px 0;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  flex-direction: column;
+  font-size: 0.84rem;
+}
+
+.filter-menu {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.active-filter {
+  background-color: #f3dfc8;
+  font-weight: 600;
+}
+
+.sidebar-footer {
+  padding: 16px;
+}
+
+.main {
+  flex: 1;
+  padding: 32px 44px;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.page-header h1 {
+  margin: 0 0 4px;
+}
+
+.cafeterias-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 22px;
+}
+
+.cafe-card img {
+  height: 170px;
+  object-fit: cover;
+}
+
+.new-card {
+  min-height: 270px;
+  border: 2px dashed #c7ae93;
+  background: #fffaf3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  color: #6f3b18;
+  font-weight: 600;
+}
+
+.big-icon {
+  font-size: 40px;
+  width: 40px;
+  height: 40px;
+}
+.meta-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0 0;
+  font-size: 0.86rem;
+  color: #5d4a3c;
+}
+
+.meta-row mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.filter-card {
+  padding: 8px;
+}
+
+.form-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+  margin-top: 16px;
+}
+
+.results-list {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.result-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.result-row p {
+  margin: 4px 0;
+}
+.muted {
+  color: #6e5644;
+  margin: 0;
+}

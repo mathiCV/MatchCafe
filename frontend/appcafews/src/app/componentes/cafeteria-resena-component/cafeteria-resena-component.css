@@ -1,0 +1,178 @@
+.cafeteria-resena-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 280px;
+  background-color: #f1e3d3;
+  padding: 28px 20px;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #e2cdb5;
+}
+
+.user-profile {
+  text-align: center;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #dcc4a8;
+}
+
+.profile-img {
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #6f3b18;
+  margin-bottom: 8px;
+}
+
+.user-profile h3 {
+  margin: 4px 0;
+  font-size: 1.05rem;
+}
+
+.user-email {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #6e5644;
+}
+
+.sidebar-nav {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.main-content {
+  flex: 1;
+  padding: 32px 44px;
+}
+
+.main-content h2 {
+  margin: 0 0 16px;
+}
+
+.cafe-card-box {
+  padding: 20px;
+  margin-bottom: 28px;
+}
+
+.cafe-info {
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.cafe-image {
+  position: relative;
+}
+
+.cafe-image img {
+  width: 250px;
+  height: 290px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.cafe-location {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  background: rgba(0, 0, 0, 0.65);
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.82rem;
+}
+
+.favorite-icon {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #d97706;
+}
+
+.cafe-details {
+  flex: 1;
+  min-width: 280px;
+}
+
+.cafe-details h1 {
+  margin: 0 0 6px;
+}
+
+.slogan {
+  color: #8b4a1b;
+  font-style: italic;
+  margin: 0 0 10px;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 0;
+  font-size: 0.9rem;
+}
+
+.meta mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.divider {
+  margin: 14px 0;
+}
+
+.section-block {
+  margin-bottom: 28px;
+}
+
+.eventos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+  gap: 18px;
+}
+
+.reviews-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 680px;
+}
+
+.published-review {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.published-review img {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.review-content span {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.review-content p {
+  margin: 6px 0 0;
+}
+.inline-star {
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+  color: #d97706;
+  vertical-align: middle;
+  margin-left: 4px;
+}
+.muted {
+  color: #6e5644;
+}

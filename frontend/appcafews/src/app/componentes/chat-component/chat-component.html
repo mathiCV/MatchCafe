@@ -1,0 +1,175 @@
+<!-- src/app/componentes/chat-component/chat-component.html -->
+<div class="chat-page">
+  <!-- Panel izquierdo -->
+  <aside class="sidebar">
+    <!-- Perfil -->
+    <section class="profile-card">
+      <div class="profile-avatar-wrapper">
+        <img
+          class="profile-avatar"
+          [src]="currentUser.avatarUrl"
+          alt="Avatar de usuario"
+        />
+      </div>
+
+      <div class="profile-info">
+        <h2 class="profile-name">
+          {{ currentUser.name }}
+        </h2>
+        <button type="button" class="edit-profile-btn">
+          Editar perfil
+        </button>
+      </div>
+    </section>
+
+    <section class="panel-section">
+      <h3 class="section-title">Nuevas conexiones</h3>
+      <div class="new-connections-row">
+        <div class="coffee-icon" aria-hidden="true">☕</div>
+        <div class="connections-avatars">
+          <button
+            type="button"
+            class="connection-avatar"
+            *ngFor="let conn of newConnections"
+          >
+            <img [src]="conn.avatarUrl" alt="Nueva conexión" />
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chats recientes -->
+    <section class="panel-section recent-chats">
+      <h3 class="section-title">Chats recientes</h3>
+
+      <ul class="chat-list">
+        <li
+          *ngFor="let chat of recentChats"
+          class="chat-list-item"
+          (click)="openChat(chat)"
+        >
+          <div class="chat-list-row">
+            <div class="chat-list-left">
+              <img
+                class="chat-avatar"
+                [src]="chat.avatarUrl"
+                [alt]="'Foto de ' + chat.name"
+              />
+              <div class="chat-metadata">
+                <div class="chat-name">{{ chat.name }}</div>
+                <div class="chat-last-message">
+                  {{ chat.lastMessage }}
+                </div>
+              </div>
+            </div>
+            <div class="chat-time">
+              {{ chat.time }}
+            </div>
+          </div>
+          <div class="chat-divider"></div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Navegación inferior -->
+    <footer class="sidebar-footer">
+      <button
+        type="button"
+        class="circle-btn back-btn"
+        (click)="goBack()"
+        aria-label="Volver"
+      >
+        <span class="arrow-icon">&lt;</span>
+      </button>
+
+      <button
+        type="button"
+        class="home-btn"
+        (click)="goHome()"
+        aria-label="Ir a inicio"
+      >
+        <span class="home-icon"></span>
+      </button>
+    </footer>
+  </aside>
+
+  <!-- Panel derecho: conversación -->
+  <section class="conversation">
+    <!-- Encabezado del chat -->
+    <header class="conversation-header">
+      <div class="conversation-header-top">
+        <button
+          type="button"
+          class="mobile-back-btn"
+          (click)="goBack()"
+          aria-label="Volver"
+        >
+          ←
+        </button>
+        <h1 class="contact-name">
+          {{ activeContact.name }}
+          <span class="verified-badge" aria-hidden="true">⚿</span>
+        </h1>
+      </div>
+      <p class="contact-subtitle">
+        "{{ activeContact.subtitle }}"
+      </p>
+    </header>
+
+    <!-- Mensajes -->
+    <main class="messages-container">
+      <div
+        *ngFor="let message of messages"
+        class="message-row"
+        [ngClass]="{
+          'from-me': message.from === 'me',
+          'from-them': message.from === 'them'
+        }"
+      >
+        <div class="message-inner">
+          <img
+            class="message-avatar"
+            [src]="
+              message.from === 'me'
+                ? currentUser.avatarUrl
+                : activeContact.avatarUrl
+            "
+            [alt]="
+              message.from === 'me'
+                ? 'Avatar de ' + currentUser.name
+                : 'Avatar de ' + activeContact.name
+            "
+          />
+          <div class="message-bubble">
+            {{ message.text }}
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Input de mensaje -->
+    <section class="composer">
+      <form class="composer-form" (ngSubmit)="sendMessage()">
+        <input
+          type="text"
+          class="composer-input"
+          placeholder="Escribe un mensaje"
+          [(ngModel)]="draftMessage"
+          name="draftMessage"
+        />
+        <button type="submit" class="send-btn" aria-label="Enviar mensaje">
+          ✈
+        </button>
+      </form>
+
+      <div class="composer-actions">
+        <button type="button" class="action-btn" aria-label="Enviar video">
+          🎥
+        </button>
+        <button type="button" class="action-btn" aria-label="Enviar archivo">
+          🗂
+        </button>
+      </div>
+    </section>
+  </section>
+</div>

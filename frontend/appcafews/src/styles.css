@@ -1,0 +1,25 @@
+@import '@angular/material/prebuilt-themes/azure-blue.css';
+
+html {
+  height: 100%;
+  --mat-sys-primary: #6f3b18;
+  --mat-sys-on-primary: #ffffff;
+  --mat-sys-primary-container: #f3dfc8;
+  --mat-sys-on-primary-container: #3a2010;
+  --mat-sys-secondary: #8b4a1b;
+  --mat-sys-secondary-container: #f1e3d3;
+  --mat-sys-on-secondary-container: #3a2010;
+  --mat-sys-surface-tint: #6f3b18;
+}
+
+body {
+  height: 100%;
+  margin: 0;
+  font-family: Roboto, 'Inter', 'Helvetica Neue', sans-serif;
+  background-color: #faf6f0;
+  color: #3a2010;
+}
+
+.full-width {
+  width: 100%;
+}

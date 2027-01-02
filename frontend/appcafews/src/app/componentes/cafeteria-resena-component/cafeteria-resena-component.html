@@ -1,0 +1,115 @@
+<div class="cafeteria-resena-container">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="user-profile">
+      <img src="assets/img/foto-perfil.png" alt="Usuario" class="profile-img" />
+      <h3>{{ consumidor ? (consumidor.name + ' ' + consumidor.apellido) : 'Consumidor' }}</h3>
+      <p class="user-email" *ngIf="consumidor">{{ consumidor.email }}</p>
+    </div>
+
+    <div class="sidebar-nav">
+      <a mat-flat-button routerLink="/cafeterias">
+        <mat-icon>arrow_back</mat-icon> Volver a cafeterías
+      </a>
+    </div>
+
+    <button mat-stroked-button (click)="cerrarSesion()">
+      <mat-icon>logout</mat-icon> Cerrar sesión
+    </button>
+  </aside>
+
+  <main class="main-content" *ngIf="cafeteria">
+    <h2>Reseñas</h2>
+
+    <mat-card class="cafe-card-box">
+      <div class="cafe-info">
+        <div class="cafe-image">
+          <img [src]="obtenerImagen(cafeteria.id)" [alt]="cafeteria.nombre" />
+          <span class="cafe-location">{{ cafeteria.direccion }}</span>
+          <button
+            mat-icon-button
+            type="button"
+            class="favorite-icon"
+            (click)="alternarFavorita()"
+            aria-label="Favorita"
+          >
+            <mat-icon>{{ favorita ? 'star' : 'star_border' }}</mat-icon>
+          </button>
+        </div>
+
+        <div class="cafe-details">
+          <h1>{{ cafeteria.nombre }}</h1>
+          <p class="slogan">"{{ cafeteria.descripcion }}"</p>
+          <p class="meta"><mat-icon>call</mat-icon> {{ cafeteria.telefono }} · <mat-icon>schedule</mat-icon> {{ cafeteria.horarioAtencion }} · Aforo: {{ cafeteria.aforo }}</p>
+
+          <mat-divider class="divider"></mat-divider>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Reseña</mat-label>
+            <textarea
+              id="reseña"
+              matInput
+              rows="3"
+              class="review-input"
+              [(ngModel)]="comentario"
+              placeholder="Ingresa tu reseña aquí..."
+            ></textarea>
+          </mat-form-field>
+
+          <button mat-flat-button type="button" class="send-btn" (click)="enviarResena()">
+            <mat-icon>send</mat-icon> Enviar reseña
+          </button>
+        </div>
+      </div>
+    </mat-card>
+
+    <section class="section-block">
+      <h2>Eventos</h2>
+      <p *ngIf="eventos.length === 0" class="muted">No hay eventos registrados en esta cafetería.</p>
+
+      <div class="eventos-grid" *ngIf="eventos.length > 0">
+        <mat-card class="evento-card" *ngFor="let ev of eventos">
+          <mat-card-header>
+            <mat-card-title>{{ ev.titulo }}</mat-card-title>
+            <mat-card-subtitle>{{ ev.fechaInicio }} al {{ ev.fechaFin }} · Participantes: {{ ev.cantidadParticipantes }}</mat-card-subtitle>
+          </mat-card-header>
+
+          <mat-card-content>
+            <p>{{ ev.descripcion }}</p>
+            <mat-chip-set>
+              <mat-chip>{{ ev.estado }}</mat-chip>
+            </mat-chip-set>
+          </mat-card-content>
+
+          <mat-card-actions>
+            <button
+              mat-flat-button
+              type="button"
+              [disabled]="yaInscrito(ev.id) || ev.estado !== 'ACTIVO'"
+              (click)="registrarAsistencia(ev)"
+            >
+              <mat-icon>{{ yaInscrito(ev.id) ? 'check_circle' : 'event_available' }}</mat-icon>
+              {{ yaInscrito(ev.id) ? 'Inscrito' : (ev.estado === 'ACTIVO' ? 'Asistir' : 'Finalizado') }}
+            </button>
+          </mat-card-actions>
+        </mat-card>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <p *ngIf="cafeteriaFavoritas.length === 0" class="muted">Aún no hay reseñas publicadas.</p>
+      <div class="reviews-list">
+        <mat-card *ngFor="let r of cafeteriaFavoritas">
+          <mat-card-content class="published-review">
+            <img src="assets/img/usuario.jpg" alt="Consumidor" />
+            <div class="review-content">
+              <span>{{ r.consumidor.name }} {{ r.consumidor.apellido }}</span>
+              <mat-icon *ngIf="r.favorita" class="inline-star">star</mat-icon>
+              <p>{{ r.comentario }}</p>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </section>
+  </main>
+</div>

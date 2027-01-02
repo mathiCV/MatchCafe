@@ -1,0 +1,124 @@
+.cafeterias-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 280px;
+  background-color: #f1e3d3;
+  padding: 28px 20px;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #e2cdb5;
+}
+
+.user-profile {
+  text-align: center;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #dcc4a8;
+}
+
+.profile-img {
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #6f3b18;
+  margin-bottom: 8px;
+}
+
+.user-profile h3 {
+  margin: 4px 0;
+  font-size: 1.05rem;
+}
+
+.user-email {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #6e5644;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 24px;
+  flex: 1;
+}
+.main-content {
+  flex: 1;
+  padding: 32px 44px;
+}
+.header-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.header-actions h2 {
+  margin: 0;
+}
+
+.search-field {
+  width: 320px;
+}
+
+.spinner-box {
+  display: flex;
+  justify-content: center;
+  padding: 40px;
+}
+
+.cafeteria-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+  gap: 22px;
+}
+.cafeteria-card {
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.cafeteria-card:hover {
+  transform: translateY(-4px);
+}
+
+.card-img-wrapper {
+  position: relative;
+}
+.card-img-wrapper img {
+  width: 100%;
+  height: 175px;
+  object-fit: cover;
+}
+.fav-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #fff;
+  color: #d97706;
+  border-radius: 50%;
+  padding: 4px;
+}
+
+.meta-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0 0;
+  font-size: 0.85rem;
+  color: #5d4a3c;
+}
+
+.meta-line mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.empty-msg {
+  color: #6e5644;
+}

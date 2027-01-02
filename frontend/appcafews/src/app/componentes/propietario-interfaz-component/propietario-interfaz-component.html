@@ -1,0 +1,243 @@
+<div class="owner-layout">
+  <aside class="sidebar">
+    <div class="profile">
+      <img src="assets/img/FotoPerfil1.jpg" alt="Foto de perfil" />
+      <div>
+        <h3>{{ propietario ? (propietario.name + ' ' + propietario.apellido) : 'Propietario' }}</h3>
+        <span class="rol">Propietario de cafetería</span>
+      </div>
+    </div>
+
+    <div class="nav-section">
+      <button mat-flat-button color="primary" *ngIf="showCafesBlock" (click)="mostrarCafeterias()">
+        <mat-icon>storefront</mat-icon> Mis cafeterías ({{ misCafeterias.length }})
+      </button>
+      <button mat-stroked-button *ngIf="!showCafesBlock" (click)="mostrarCafeterias()">
+        <mat-icon>storefront</mat-icon> Mis cafeterías ({{ misCafeterias.length }})
+      </button>
+
+      <a mat-button routerLink="/propietarioregistrarcafeteria">
+        <mat-icon>add_business</mat-icon> Nueva cafetería
+      </a>
+      <a mat-button routerLink="/propietarioregistrarevento">
+        <mat-icon>event</mat-icon> Nuevo evento
+      </a>
+
+      <mat-accordion multi>
+        <mat-expansion-panel>
+          <mat-expansion-panel-header>
+            <mat-panel-title>Eventos ({{ misEventos.length }})</mat-panel-title>
+          </mat-expansion-panel-header>
+
+          <p *ngIf="misEventos.length === 0" class="muted">Aún no tienes eventos.</p>
+          <div class="mini-event" *ngFor="let ev of misEventos">
+            <strong>{{ ev.titulo }}</strong>
+            <span>{{ ev.fechaInicio }} · {{ ev.estado }}</span>
+          </div>
+        </mat-expansion-panel>
+
+        <mat-expansion-panel [expanded]="true">
+          <mat-expansion-panel-header>
+            <mat-panel-title>Consultas y filtros</mat-panel-title>
+          </mat-expansion-panel-header>
+
+          <div class="filter-menu">
+            <button mat-button [class.active-filter]="filtroActivo === 'cafeteria'" (click)="goFilter('cafeteria')">
+              Eventos por cafetería
+            </button>
+            <button mat-button [class.active-filter]="filtroActivo === 'fecha-estado'" (click)="goFilter('fecha-estado')">
+              Por fecha y estado
+            </button>
+            <button mat-button [class.active-filter]="filtroActivo === 'rango-fechas'" (click)="goFilter('rango-fechas')">
+              Por rango de fechas
+            </button>
+            <button mat-button [class.active-filter]="filtroActivo === 'cafeteria-favorita'" (click)="goFilter('cafeteria-favorita')">
+              Reseñas de clientes
+            </button>
+          </div>
+        </mat-expansion-panel>
+      </mat-accordion>
+    </div>
+
+    <div class="sidebar-footer">
+      <button mat-stroked-button class="full-width" (click)="cerrarSesion()">
+        <mat-icon>logout</mat-icon> Cerrar sesión
+      </button>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <section *ngIf="showCafesBlock">
+      <div class="page-header">
+        <div>
+          <h1>Mis Cafeterías</h1>
+          <p class="muted">Administra tus locales registrados y sus eventos.</p>
+        </div>
+        <a mat-flat-button routerLink="/propietarioregistrarcafeteria">
+          <mat-icon>add</mat-icon> Registrar cafetería
+        </a>
+      </div>
+
+      <div class="cafeterias-grid">
+        <mat-card class="cafe-card new-card" routerLink="/propietarioregistrarcafeteria">
+          <mat-icon class="big-icon">add_circle</mat-icon>
+          <span>Registrar nueva cafetería</span>
+        </mat-card>
+
+        <mat-card class="cafe-card" *ngFor="let cafe of misCafeterias">
+          <img mat-card-image [src]="obtenerImagen(cafe.id)" [alt]="cafe.nombre" />
+          <mat-card-header>
+            <mat-card-title>{{ cafe.nombre }}</mat-card-title>
+            <mat-card-subtitle>{{ cafe.direccion }}</mat-card-subtitle>
+          </mat-card-header>
+          <mat-card-content>
+            <p class="meta-row"><mat-icon>schedule</mat-icon> {{ cafe.horarioAtencion }}</p>
+            <p class="meta-row"><mat-icon>groups</mat-icon> Aforo: {{ cafe.aforo }}</p>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </section>
+
+    <section *ngIf="!showCafesBlock">
+      <mat-card class="filter-card" *ngIf="filtroActivo === 'fecha-estado'">
+        <mat-card-header>
+          <mat-card-title>Eventos por fecha de inicio y estado</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <form [formGroup]="formFechaEstado" (ngSubmit)="buscarFechaEstado()" class="form-grid">
+            <mat-form-field appearance="outline">
+              <mat-label>Cafetería</mat-label>
+              <mat-select formControlName="cafeteriaId">
+                <mat-option *ngFor="let c of misCafeterias" [value]="c.id">{{ c.nombre }}</mat-option>
+              </mat-select>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Fecha de inicio</mat-label>
+              <input matInput type="date" formControlName="fecha" />
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Estado</mat-label>
+              <mat-select formControlName="estado">
+                <mat-option value="ACTIVO">ACTIVO</mat-option>
+                <mat-option value="FINALIZADO">FINALIZADO</mat-option>
+              </mat-select>
+            </mat-form-field>
+
+            <button mat-flat-button type="submit">
+              <mat-icon>search</mat-icon> Consultar
+            </button>
+          </form>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="filter-card" *ngIf="filtroActivo === 'rango-fechas'">
+        <mat-card-header>
+          <mat-card-title>Eventos por rango de fechas</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <form [formGroup]="formRango" (ngSubmit)="buscarRango()" class="form-grid">
+            <mat-form-field appearance="outline">
+              <mat-label>Cafetería</mat-label>
+              <mat-select formControlName="cafeteriaId">
+                <mat-option *ngFor="let c of misCafeterias" [value]="c.id">{{ c.nombre }}</mat-option>
+              </mat-select>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Desde</mat-label>
+              <input matInput type="date" formControlName="inicio" />
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Hasta</mat-label>
+              <input matInput type="date" formControlName="fin" />
+            </mat-form-field>
+
+            <button mat-flat-button type="submit">
+              <mat-icon>search</mat-icon> Consultar
+            </button>
+          </form>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="filter-card" *ngIf="filtroActivo === 'cafeteria'">
+        <mat-card-header>
+          <mat-card-title>Eventos por cafetería</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <form [formGroup]="formCafeteria" (ngSubmit)="buscarCafeteria()" class="form-grid">
+            <mat-form-field appearance="outline">
+              <mat-label>Selecciona tu cafetería</mat-label>
+              <mat-select formControlName="cafeteriaId">
+                <mat-option *ngFor="let c of misCafeterias" [value]="c.id">{{ c.nombre }}</mat-option>
+              </mat-select>
+            </mat-form-field>
+
+            <button mat-flat-button type="submit">
+              <mat-icon>event_note</mat-icon> Mostrar eventos
+            </button>
+          </form>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="filter-card" *ngIf="filtroActivo === 'cafeteria-favorita'">
+        <mat-card-header>
+          <mat-card-title>Reseñas y favoritos por cafetería</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <form [formGroup]="formFavorita" (ngSubmit)="buscarFavorita()" class="form-grid">
+            <mat-form-field appearance="outline">
+              <mat-label>Selecciona tu cafetería</mat-label>
+              <mat-select formControlName="cafeteriaId">
+                <mat-option *ngFor="let c of misCafeterias" [value]="c.id">{{ c.nombre }}</mat-option>
+              </mat-select>
+            </mat-form-field>
+
+            <button mat-flat-button type="submit">
+              <mat-icon>reviews</mat-icon> Mostrar reseñas
+            </button>
+          </form>
+        </mat-card-content>
+      </mat-card>
+
+      <div class="results-list" *ngIf="busquedaEjecutada">
+        <ng-container *ngIf="filtroActivo !== 'cafeteria-favorita'">
+          <p *ngIf="resultadosEventos.length === 0" class="muted">
+            No se encontraron eventos con los criterios seleccionados.
+          </p>
+          <mat-card class="result-card" *ngFor="let ev of resultadosEventos">
+            <mat-card-content class="result-row">
+              <div>
+                <strong>{{ ev.titulo }}</strong>
+                <p>{{ ev.descripcion }}</p>
+                <small>{{ ev.fechaInicio }} al {{ ev.fechaFin }} · Cupos: {{ ev.cantidadParticipantes }}</small>
+              </div>
+              <mat-chip-set>
+                <mat-chip>{{ ev.estado }}</mat-chip>
+              </mat-chip-set>
+            </mat-card-content>
+          </mat-card>
+        </ng-container>
+
+        <ng-container *ngIf="filtroActivo === 'cafeteria-favorita'">
+          <p *ngIf="resultadosFavoritas.length === 0" class="muted">
+            Esta cafetería aún no tiene reseñas ni favoritos registrados.
+          </p>
+          <mat-card class="result-card" *ngFor="let fav of resultadosFavoritas">
+            <mat-card-content class="result-row">
+              <div>
+                <strong>{{ fav.consumidor.name }} {{ fav.consumidor.apellido }}</strong>
+                <p>{{ fav.comentario || 'Marcó la cafetería como favorita sin comentario.' }}</p>
+                <small>{{ fav.consumidor.email }}</small>
+              </div>
+              <mat-icon *ngIf="fav.favorita" class="star-gold">star</mat-icon>
+            </mat-card-content>
+          </mat-card>
+        </ng-container>
+      </div>
+    </section>
+  </main>
+</div>
