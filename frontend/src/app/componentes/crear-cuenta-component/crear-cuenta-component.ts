@@ -167,7 +167,7 @@ export class CrearCuentaComponent {
 
 
             console.log("Datos leídos del usuario");
-            this.userService.saveUseRole(userID, 2).subscribe(() => {
+            this.userService.saveUseRole(userID, 3).subscribe(() => {
               console.log("Rol de propietario asignado");
               this.propietarioService.insert(propietario).subscribe((data) => {
                 console.log(data);
